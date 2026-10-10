@@ -1,4 +1,4 @@
-// 26.3	2026-10-10T11:07:55.213353	Registries for world
+// 26.3	2026-10-10T11:22:02.663873	Registries for world
 ea7794af927f1f663b5e3e6825a8fd1a910ae256 data/bloomcraft/bloomcraft/cluckbloom_variant/allium.json
 a28880759dd2b959de5c8f6bb0e20b8c57affff0 data/bloomcraft/bloomcraft/cluckbloom_variant/azure_bluet.json
 c588bc1b1faefc90585f686f763f803228b14911 data/bloomcraft/bloomcraft/cluckbloom_variant/blue_orchid.json
@@ -6,6 +6,7 @@ dae1b236f04484e5ff1e9349673ff4f7d778c25c data/bloomcraft/bloomcraft/cluckbloom_v
 a880ef2eab826c5a53a2611189af2540087d18eb data/bloomcraft/bloomcraft/cluckbloom_variant/cornflower.json
 f30d71bc14266ee3eb34993f308b189c18f516fc data/bloomcraft/bloomcraft/cluckbloom_variant/dandelion.json
 08c595fc423fd543ab11b7707a866e6695f8c422 data/bloomcraft/bloomcraft/cluckbloom_variant/eyeblossom.json
+4858f59fdace345daaff6043ead625f1bef0df97 data/bloomcraft/bloomcraft/cluckbloom_variant/golden_dandelion.json
 43bd1c4bc8300b6a946c827d08a133cd2c9f80ee data/bloomcraft/bloomcraft/cluckbloom_variant/lily_of_the_valley.json
 7351d934defed9bf53642b6d98b808ab86a606df data/bloomcraft/bloomcraft/cluckbloom_variant/orange_tulip.json
 97c85e913e89fe67a20c304e8d25304392e760e4 data/bloomcraft/bloomcraft/cluckbloom_variant/oxeye_daisy.json
@@ -23,6 +24,7 @@ fba07c1e3b8237d08ebfda707307acddf58e36e7 data/bloomcraft/bloomcraft/moobloom_var
 33aff610bdf1a31d7b0b86cb056e14dfe355ee04 data/bloomcraft/bloomcraft/moobloom_variant/cornflower.json
 63972f96693a56e5f567397a85218aa7e6c3c49b data/bloomcraft/bloomcraft/moobloom_variant/dandelion.json
 cd041fcc0d0a296341903d3e54755edb79728ffe data/bloomcraft/bloomcraft/moobloom_variant/eyeblossom.json
+82b49cf89f8d6ca4c13b66f1c5de7e0e4857756e data/bloomcraft/bloomcraft/moobloom_variant/golden_dandelion.json
 1028392e5938c0ca0464424138cb46fee9366f0a data/bloomcraft/bloomcraft/moobloom_variant/lily_of_the_valley.json
 c72edfb9c2b10df57d27f5de2961c4cc8c452c77 data/bloomcraft/bloomcraft/moobloom_variant/orange_tulip.json
 1ceac0ba3acc7cbdf6fc753f5ecd879ed7587e4a data/bloomcraft/bloomcraft/moobloom_variant/oxeye_daisy.json

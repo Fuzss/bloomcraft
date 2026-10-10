@@ -1,4 +1,4 @@
-// 26.3	2026-09-28T18:07:37.022553	Registries for reloadable
+// 26.3	2026-10-10T11:22:02.662495	Registries for reloadable
 3fde81fcfa5e36901452ed06385266926533df23 data/bloomcraft/advancement/recipes/misc/pink_dye_from_pink_daisy.json
 7edaef5ef79cb57af570caa637248e1b1152e385 data/bloomcraft/advancement/recipes/misc/yellow_dye_from_buttercup.json
 9fe96ce84d32d0dba2019b369ca108f8124c81fb data/bloomcraft/loot_table/blocks/buttercup.json
@@ -14,6 +14,7 @@ b184bc61e88cb1452022c870b5850bd3b8074a45 data/bloomcraft/loot_table/shearing/clu
 f9f9815fbb4f188987bd4cfdd71ff9923919e731 data/bloomcraft/loot_table/shearing/cluckbloom/cornflower.json
 6d26df5bf97eada5dd6ebd65120ecf9a5866a3d9 data/bloomcraft/loot_table/shearing/cluckbloom/dandelion.json
 790d548ab395b792b32dd1029ea8cbd208b64116 data/bloomcraft/loot_table/shearing/cluckbloom/eyeblossom.json
+e44f2caf09f303b0fb2cf1bf77029762f0cc1d0d data/bloomcraft/loot_table/shearing/cluckbloom/golden_dandelion.json
 11024deefdb883ffa83c18b95c7e2f8147a8289e data/bloomcraft/loot_table/shearing/cluckbloom/lily_of_the_valley.json
 221b00ea29a453805ce60a7ba077986e9bcbff40 data/bloomcraft/loot_table/shearing/cluckbloom/orange_tulip.json
 85db3919d143d18a80dd77924df44148bf83adfa data/bloomcraft/loot_table/shearing/cluckbloom/oxeye_daisy.json
@@ -31,6 +32,7 @@ aa96a0ddd0f7062c227dc7de5b0e34e2d1ea6d24 data/bloomcraft/loot_table/shearing/moo
 15fcf8b99c4586ed69f81dc7567039fefed9ca64 data/bloomcraft/loot_table/shearing/moobloom/cornflower.json
 1916d83e2a0e5d3d2ce23be3d93cad712d2a58a4 data/bloomcraft/loot_table/shearing/moobloom/dandelion.json
 6c32df6a4c8c82999dd41da1c5d91e25ec72eaca data/bloomcraft/loot_table/shearing/moobloom/eyeblossom.json
+908d3285356d215212bb762e56e7c1e1b169d0c7 data/bloomcraft/loot_table/shearing/moobloom/golden_dandelion.json
 9c957fb5c8cc1aecab6f53068a730e2c8c1c0315 data/bloomcraft/loot_table/shearing/moobloom/lily_of_the_valley.json
 04da0f56cccc97352025355e8636d37d37939395 data/bloomcraft/loot_table/shearing/moobloom/orange_tulip.json
 9931eae09d8825eeb46d7a06b9ac25afefaf6f29 data/bloomcraft/loot_table/shearing/moobloom/oxeye_daisy.json
