@@ -57,6 +57,6 @@ public class MoobloomVariants {
 
     private static void register(BootstrapContext<MobVariant> context, ResourceKey<MobVariant> key, Block block) {
         context.register(key,
-                MobVariant.create(ModEntityTypes.MOOBLOOM_ENTITY_TYPE, key.identifier().getPath(), block));
+                MobVariant.create(ModEntityTypes.MOOBLOOM, key.identifier().getPath(), block));
     }
 }

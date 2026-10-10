@@ -64,7 +64,7 @@ public class ModShearingLootProvider extends AbstractLootSubProvider {
     }
 
     public final void registerMoobloomShearingLootTable(ResourceKey<MobVariant> key, Block block) {
-        this.output.accept(MobVariant.getShearingLootTable(ModEntityTypes.MOOBLOOM_ENTITY_TYPE,
+        this.output.accept(MobVariant.getShearingLootTable(ModEntityTypes.MOOBLOOM,
                         key.identifier().getPath()),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
@@ -73,7 +73,7 @@ public class ModShearingLootProvider extends AbstractLootSubProvider {
     }
 
     public final void registerCluckbloomShearingLootTable(ResourceKey<MobVariant> key, Block block) {
-        this.output.accept(MobVariant.getShearingLootTable(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE,
+        this.output.accept(MobVariant.getShearingLootTable(ModEntityTypes.CLUCKBLOOM,
                         key.identifier().getPath()),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()

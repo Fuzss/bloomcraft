@@ -16,7 +16,7 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE);
-        this.tag(EntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS).add(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE);
+        this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(ModEntityTypes.CLUCKBLOOM);
+        this.tag(EntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS).add(ModEntityTypes.CLUCKBLOOM);
     }
 }

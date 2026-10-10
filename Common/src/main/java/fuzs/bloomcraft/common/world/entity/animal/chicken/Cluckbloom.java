@@ -48,7 +48,7 @@ import java.util.UUID;
 public class Cluckbloom extends Chicken implements Shearable {
     public static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(
             Cluckbloom.class,
-            ModEntityDataSerializers.CLUCKBLOOM_VARIANT_ENTITY_DATA_SERIALIZER.value());
+            ModEntityDataSerializers.CLUCKBLOOM_VARIANT.value());
 
     @Nullable
     private UUID lastLightningBoltUUID;
@@ -224,7 +224,7 @@ public class Cluckbloom extends Chicken implements Shearable {
     @Nullable
     @Override
     public <T> T get(DataComponentType<? extends T> dataComponentType) {
-        if (dataComponentType == ModDataComponentTypes.CLUCKBLOOM_VARIANT_DATA_COMPONENT_TYPE.value()) {
+        if (dataComponentType == ModDataComponentTypes.CLUCKBLOOM_VARIANT.value()) {
             return castComponentValue((DataComponentType<T>) dataComponentType, this.getFlowerVariant());
         } else {
             return super.get(dataComponentType);
@@ -234,14 +234,14 @@ public class Cluckbloom extends Chicken implements Shearable {
     @Override
     protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
         this.applyImplicitComponentIfPresent(dataComponentGetter,
-                ModDataComponentTypes.CLUCKBLOOM_VARIANT_DATA_COMPONENT_TYPE.value());
+                ModDataComponentTypes.CLUCKBLOOM_VARIANT.value());
         super.applyImplicitComponents(dataComponentGetter);
     }
 
     @Override
     protected <T> boolean applyImplicitComponent(DataComponentType<T> dataComponentType, T object) {
-        if (dataComponentType == ModDataComponentTypes.CLUCKBLOOM_VARIANT_DATA_COMPONENT_TYPE.value()) {
-            this.setFlowerVariant(castComponentValue(ModDataComponentTypes.CLUCKBLOOM_VARIANT_DATA_COMPONENT_TYPE.value(),
+        if (dataComponentType == ModDataComponentTypes.CLUCKBLOOM_VARIANT.value()) {
+            this.setFlowerVariant(castComponentValue(ModDataComponentTypes.CLUCKBLOOM_VARIANT.value(),
                     object));
             return true;
         } else {

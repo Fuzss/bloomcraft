@@ -16,8 +16,8 @@ public class BloomcraftClient implements ClientModConstructor {
 
     @Override
     public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        context.registerEntityRenderer(ModEntityTypes.MOOBLOOM_ENTITY_TYPE.value(), MoobloomRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE.value(), CluckbloomRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MOOBLOOM.value(), MoobloomRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.CLUCKBLOOM.value(), CluckbloomRenderer::new);
     }
 
     @Override

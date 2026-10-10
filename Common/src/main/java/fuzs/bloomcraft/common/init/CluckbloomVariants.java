@@ -57,6 +57,6 @@ public class CluckbloomVariants {
 
     private static void register(BootstrapContext<MobVariant> context, ResourceKey<MobVariant> key, Block block) {
         context.register(key,
-                MobVariant.create(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE, key.identifier().getPath(), block));
+                MobVariant.create(ModEntityTypes.CLUCKBLOOM, key.identifier().getPath(), block));
     }
 }

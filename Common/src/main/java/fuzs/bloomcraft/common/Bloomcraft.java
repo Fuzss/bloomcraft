@@ -35,17 +35,17 @@ public class Bloomcraft implements ModConstructor {
 
     @Override
     public void onRegisterEntityAttributes(EntityAttributesContext context) {
-        context.registerAttributes(ModEntityTypes.MOOBLOOM_ENTITY_TYPE.value(), Cow.createAttributes());
-        context.registerAttributes(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE.value(), Chicken.createAttributes());
+        context.registerAttributes(ModEntityTypes.MOOBLOOM.value(), Cow.createAttributes());
+        context.registerAttributes(ModEntityTypes.CLUCKBLOOM.value(), Chicken.createAttributes());
     }
 
     @Override
     public void onRegisterSpawnPlacements(SpawnPlacementsContext context) {
-        context.registerSpawnPlacement(ModEntityTypes.MOOBLOOM_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.MOOBLOOM.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules);
-        context.registerSpawnPlacement(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE.value(),
+        context.registerSpawnPlacement(ModEntityTypes.CLUCKBLOOM.value(),
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules);
@@ -70,8 +70,8 @@ public class Bloomcraft implements ModConstructor {
                     return biome.is(Biomes.FLOWER_FOREST);
                 },
                 (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
-                    transformation.mobSpawns().addSpawn(ModEntityTypes.MOOBLOOM_ENTITY_TYPE.value(), 16, 4, 8);
-                    transformation.mobSpawns().addSpawn(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE.value(), 20, 4, 8);
+                    transformation.mobSpawns().addSpawn(ModEntityTypes.MOOBLOOM.value(), 16, 4, 8);
+                    transformation.mobSpawns().addSpawn(ModEntityTypes.CLUCKBLOOM.value(), 20, 4, 8);
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.REMOVE,
                 (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {

@@ -48,7 +48,7 @@ import java.util.UUID;
 public class Moobloom extends Cow implements Shearable {
     public static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(
             Moobloom.class,
-            ModEntityDataSerializers.MOOBLOOM_VARIANT_ENTITY_DATA_SERIALIZER.value());
+            ModEntityDataSerializers.MOOBLOOM_VARIANT.value());
 
     @Nullable
     private UUID lastLightningBoltUUID;
@@ -217,7 +217,7 @@ public class Moobloom extends Cow implements Shearable {
     @Nullable
     @Override
     public <T> T get(DataComponentType<? extends T> dataComponentType) {
-        if (dataComponentType == ModDataComponentTypes.MOOBLOOM_VARIANT_DATA_COMPONENT_TYPE.value()) {
+        if (dataComponentType == ModDataComponentTypes.MOOBLOOM_VARIANT.value()) {
             return castComponentValue((DataComponentType<T>) dataComponentType, this.getFlowerVariant());
         } else {
             return super.get(dataComponentType);
@@ -227,14 +227,14 @@ public class Moobloom extends Cow implements Shearable {
     @Override
     protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
         this.applyImplicitComponentIfPresent(dataComponentGetter,
-                ModDataComponentTypes.MOOBLOOM_VARIANT_DATA_COMPONENT_TYPE.value());
+                ModDataComponentTypes.MOOBLOOM_VARIANT.value());
         super.applyImplicitComponents(dataComponentGetter);
     }
 
     @Override
     protected <T> boolean applyImplicitComponent(DataComponentType<T> dataComponentType, T object) {
-        if (dataComponentType == ModDataComponentTypes.MOOBLOOM_VARIANT_DATA_COMPONENT_TYPE.value()) {
-            this.setFlowerVariant(castComponentValue(ModDataComponentTypes.MOOBLOOM_VARIANT_DATA_COMPONENT_TYPE.value(), object));
+        if (dataComponentType == ModDataComponentTypes.MOOBLOOM_VARIANT.value()) {
+            this.setFlowerVariant(castComponentValue(ModDataComponentTypes.MOOBLOOM_VARIANT.value(), object));
             return true;
         } else {
             return super.applyImplicitComponent(dataComponentType, object);

@@ -21,7 +21,7 @@ public class ModEntityLootProvider extends AbstractEntityLootSubProvider {
 
     @Override
     public void generate() {
-        this.add(ModEntityTypes.MOOBLOOM_ENTITY_TYPE.value(),
+        this.add(ModEntityTypes.MOOBLOOM.value(),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(1))
@@ -36,7 +36,7 @@ public class ModEntityLootProvider extends AbstractEntityLootSubProvider {
                                         .apply(SmeltItemFunction.smelted().when(this.shouldSmeltLoot()))
                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments,
                                                 ContextFloatProviders.between(0.0F, 1.0F))))));
-        this.add(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE.value(),
+        this.add(ModEntityTypes.CLUCKBLOOM.value(),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(1))

@@ -21,8 +21,8 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
         this.add(ModBlocks.POTTED_BUTTERCUP.value(), "Potted Buttercup");
         this.add(ModBlocks.PINK_DAISY.value(), "Pink Daisy");
         this.add(ModBlocks.POTTED_PINK_DAISY.value(), "Potted Pink Daisy");
-        this.add(ModEntityTypes.MOOBLOOM_ENTITY_TYPE.value(), "Moobloom");
-        this.add(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE.value(), "Cluckbloom");
+        this.add(ModEntityTypes.MOOBLOOM.value(), "Moobloom");
+        this.add(ModEntityTypes.CLUCKBLOOM.value(), "Cluckbloom");
         this.addSpawnEgg(ModItems.MOOBLOOM_SPAWN_EGG.value(), "Moobloom");
         this.addSpawnEgg(ModItems.CLUCKBLOOM_SPAWN_EGG.value(), "Cluckbloom");
     }
