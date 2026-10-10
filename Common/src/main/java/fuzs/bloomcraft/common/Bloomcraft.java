@@ -2,7 +2,7 @@ package fuzs.bloomcraft.common;
 
 import fuzs.bloomcraft.common.init.*;
 import fuzs.bloomcraft.common.util.FlowerPatchFeatureHelper;
-import fuzs.bloomcraft.common.world.entity.animal.FlowerMobVariant;
+import fuzs.bloomcraft.common.world.entity.animal.MobVariant;
 import fuzs.puzzleslib.common.api.biome.v2.BiomeLoadingPhase;
 import fuzs.puzzleslib.common.api.biome.v2.BiomeTransformer;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
@@ -59,8 +59,8 @@ public class Bloomcraft implements ModConstructor {
 
     @Override
     public void onRegisterDataPackRegistries(DataPackRegistriesContext context) {
-        context.registerSyncedRegistry(MoobloomVariants.MOOBLOOM_VARIANT_KEY, FlowerMobVariant.DIRECT_CODEC);
-        context.registerSyncedRegistry(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY, FlowerMobVariant.DIRECT_CODEC);
+        context.registerSyncedRegistry(MoobloomVariants.MOOBLOOM_VARIANT_KEY, MobVariant.DIRECT_CODEC);
+        context.registerSyncedRegistry(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY, MobVariant.DIRECT_CODEC);
     }
 
     @Override

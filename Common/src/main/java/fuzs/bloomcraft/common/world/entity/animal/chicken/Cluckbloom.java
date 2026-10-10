@@ -1,10 +1,12 @@
-package fuzs.bloomcraft.common.world.entity.animal;
+package fuzs.bloomcraft.common.world.entity.animal.chicken;
 
 import fuzs.bloomcraft.common.Bloomcraft;
 import fuzs.bloomcraft.common.init.CluckbloomVariants;
 import fuzs.bloomcraft.common.init.ModDataComponentTypes;
 import fuzs.bloomcraft.common.init.ModEntityDataSerializers;
 import fuzs.bloomcraft.common.world.entity.ai.goal.BlockTrailRandomStrollGoal;
+import fuzs.bloomcraft.common.world.entity.animal.MobVariant;
+import fuzs.bloomcraft.common.world.entity.animal.MobVariantUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentGetter;
@@ -44,7 +46,7 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 
 public class Cluckbloom extends Chicken implements Shearable {
-    public static final EntityDataAccessor<Holder<FlowerMobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(
+    public static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(
             Cluckbloom.class,
             ModEntityDataSerializers.CLUCKBLOOM_VARIANT_ENTITY_DATA_SERIALIZER.value());
 
@@ -70,7 +72,7 @@ public class Cluckbloom extends Chicken implements Shearable {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        Registry<FlowerMobVariant> registry = this.registryAccess()
+        Registry<MobVariant> registry = this.registryAccess()
                 .lookupOrThrow(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY);
         builder.define(DATA_VARIANT_ID, registry.getAny().orElseThrow());
     }
@@ -136,14 +138,14 @@ public class Cluckbloom extends Chicken implements Shearable {
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData spawnGroupData) {
-        Holder<FlowerMobVariant> variant;
-        if (spawnGroupData instanceof FlowerMobVariantUtil.VariantGroupData variantGroupData) {
+        Holder<MobVariant> variant;
+        if (spawnGroupData instanceof MobVariantUtil.VariantGroupData variantGroupData) {
             variant = variantGroupData.variant;
         } else {
             Holder<Biome> biome = level.getBiome(this.blockPosition());
-            variant = FlowerMobVariantUtil.getSpawnVariant(this.registryAccess()
+            variant = MobVariantUtil.getSpawnVariant(this.registryAccess()
                     .lookupOrThrow(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY), biome, level.getRandom());
-            spawnGroupData = new FlowerMobVariantUtil.VariantGroupData(variant);
+            spawnGroupData = new MobVariantUtil.VariantGroupData(variant);
         }
 
         this.setFlowerVariant(variant);
@@ -154,7 +156,7 @@ public class Cluckbloom extends Chicken implements Shearable {
     public void thunderHit(ServerLevel serverLevel, LightningBolt lightningBolt) {
         UUID uuid = lightningBolt.getUUID();
         if (!uuid.equals(this.lastLightningBoltUUID)) {
-            Registry<FlowerMobVariant> registry = this.registryAccess()
+            Registry<MobVariant> registry = this.registryAccess()
                     .lookupOrThrow(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY);
             int newIndex = (registry.getIdOrThrow(this.getFlowerVariant().value()) + 1) % registry.size();
             this.setFlowerVariant(registry.get(newIndex).orElseThrow(NoSuchElementException::new));
@@ -196,11 +198,11 @@ public class Cluckbloom extends Chicken implements Shearable {
         return this.isAlive() && !this.isBaby();
     }
 
-    public void setFlowerVariant(Holder<FlowerMobVariant> variant) {
+    public void setFlowerVariant(Holder<MobVariant> variant) {
         this.entityData.set(DATA_VARIANT_ID, variant);
     }
 
-    public Holder<FlowerMobVariant> getFlowerVariant() {
+    public Holder<MobVariant> getFlowerVariant() {
         return this.entityData.get(DATA_VARIANT_ID);
     }
 
@@ -208,7 +210,7 @@ public class Cluckbloom extends Chicken implements Shearable {
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
         super.addAdditionalSaveData(valueOutput);
         valueOutput.store(Bloomcraft.id("variant").toString(),
-                FlowerMobVariant.codec(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY),
+                MobVariant.codec(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY),
                 this.getFlowerVariant());
     }
 
@@ -216,7 +218,7 @@ public class Cluckbloom extends Chicken implements Shearable {
     protected void readAdditionalSaveData(ValueInput valueInput) {
         super.readAdditionalSaveData(valueInput);
         valueInput.read(Bloomcraft.id("variant").toString(),
-                FlowerMobVariant.codec(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY)).ifPresent(this::setFlowerVariant);
+                MobVariant.codec(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY)).ifPresent(this::setFlowerVariant);
     }
 
     @Nullable

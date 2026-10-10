@@ -3,8 +3,7 @@ package fuzs.bloomcraft.common.client.renderer.entity;
 import fuzs.bloomcraft.common.client.model.geom.ModModelLayers;
 import fuzs.bloomcraft.common.client.renderer.entity.layer.CluckbloomBlockStateLayer;
 import fuzs.bloomcraft.common.client.renderer.entity.state.CluckbloomRenderState;
-import fuzs.bloomcraft.common.world.entity.animal.Cluckbloom;
-import fuzs.bloomcraft.common.world.entity.animal.FlowerMobVariant;
+import fuzs.bloomcraft.common.world.entity.animal.chicken.Cluckbloom;
 import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.animal.chicken.AdultChickenModel;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,6 +12,7 @@ import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.MushroomCowRenderer;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -44,7 +44,7 @@ public class CluckbloomRenderer extends AgeableMobRenderer<Cluckbloom, Cluckbloo
     public static LayerDefinition createBodyLayer() {
         return AdultChickenModel.createBodyLayer().apply((MeshDefinition meshDefinition) -> {
             PartDefinition partDefinition = meshDefinition.getRoot();
-            // fix rotation point to be at body and not in air
+            // Pin the rotation point attached to the body, so it does not float in the air.
             partDefinition.addOrReplaceChild("left_wing",
                     CubeListBuilder.create().texOffs(24, 13).addBox(0.0F, 0.0F, -3.0F, 1.0F, 4.0F, 6.0F),
                     PartPose.offset(3.0F, 13.0F, 0.0F));
@@ -56,8 +56,9 @@ public class CluckbloomRenderer extends AgeableMobRenderer<Cluckbloom, Cluckbloo
     }
 
     @Override
-    public Identifier getTextureLocation(CluckbloomRenderState renderState) {
-        return renderState.textureLocation;
+    public Identifier getTextureLocation(CluckbloomRenderState state) {
+        return state.variant == null ? MissingTextureAtlasSprite.getLocation() :
+                state.variant.texture().texturePath();
     }
 
     @Override
@@ -70,9 +71,7 @@ public class CluckbloomRenderer extends AgeableMobRenderer<Cluckbloom, Cluckbloo
         super.extractRenderState(cluckbloom, state, partialTick);
         state.flap = Mth.lerp(partialTick, cluckbloom.oFlap, cluckbloom.flap);
         state.flapSpeed = Mth.lerp(partialTick, cluckbloom.oFlapSpeed, cluckbloom.flapSpeed);
-        state.textureLocation = FlowerMobVariant.transformTextureLocation(cluckbloom.getFlowerVariant()
-                .value()
-                .textureLocation());
+        state.variant = cluckbloom.getFlowerVariant().value();
         this.blockModelResolver.update(state.blockModel,
                 cluckbloom.getFlowerVariant().value().blockState(),
                 MushroomCowRenderer.BLOCK_DISPLAY_CONTEXT);

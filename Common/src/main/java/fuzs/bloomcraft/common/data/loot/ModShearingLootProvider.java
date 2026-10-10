@@ -4,7 +4,7 @@ import fuzs.bloomcraft.common.init.CluckbloomVariants;
 import fuzs.bloomcraft.common.init.ModBlocks;
 import fuzs.bloomcraft.common.init.ModEntityTypes;
 import fuzs.bloomcraft.common.init.MoobloomVariants;
-import fuzs.bloomcraft.common.world.entity.animal.FlowerMobVariant;
+import fuzs.bloomcraft.common.world.entity.animal.MobVariant;
 import fuzs.puzzleslib.common.api.data.v3.loot.AbstractLootSubProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
@@ -61,16 +61,18 @@ public class ModShearingLootProvider extends AbstractLootSubProvider {
         this.registerCluckbloomShearingLootTable(CluckbloomVariants.PINK_DAISY, ModBlocks.PINK_DAISY.value());
     }
 
-    public final void registerMoobloomShearingLootTable(ResourceKey<FlowerMobVariant> resourceKey, Block block) {
-        this.output.accept(FlowerMobVariant.getShearingLootTable(ModEntityTypes.MOOBLOOM_ENTITY_TYPE, resourceKey),
+    public final void registerMoobloomShearingLootTable(ResourceKey<MobVariant> key, Block block) {
+        this.output.accept(MobVariant.getShearingLootTable(ModEntityTypes.MOOBLOOM_ENTITY_TYPE,
+                        key.identifier().getPath()),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(5))
                                 .add(LootItem.lootTableItem(block))));
     }
 
-    public final void registerCluckbloomShearingLootTable(ResourceKey<FlowerMobVariant> resourceKey, Block block) {
-        this.output.accept(FlowerMobVariant.getShearingLootTable(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE, resourceKey),
+    public final void registerCluckbloomShearingLootTable(ResourceKey<MobVariant> key, Block block) {
+        this.output.accept(MobVariant.getShearingLootTable(ModEntityTypes.CLUCKBLOOM_ENTITY_TYPE,
+                        key.identifier().getPath()),
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(3))

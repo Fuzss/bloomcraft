@@ -1,7 +1,7 @@
 package fuzs.bloomcraft.common.init;
 
-import fuzs.bloomcraft.common.world.entity.animal.Cluckbloom;
-import fuzs.bloomcraft.common.world.entity.animal.Moobloom;
+import fuzs.bloomcraft.common.world.entity.animal.chicken.Cluckbloom;
+import fuzs.bloomcraft.common.world.entity.animal.cow.Moobloom;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
