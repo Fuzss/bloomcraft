@@ -1,5 +1,5 @@
 {
-  "asset_id": "bloomcraft:entity/moobloom/cornflower_moobloom",
+  "asset_id": "bloomcraft:entity/moobloom/moobloom_cornflower",
   "carried_block": "minecraft:cornflower",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/cornflower"
 }

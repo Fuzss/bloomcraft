@@ -1,5 +1,5 @@
 {
-  "asset_id": "bloomcraft:entity/moobloom/poppy_moobloom",
+  "asset_id": "bloomcraft:entity/moobloom/moobloom_poppy",
   "carried_block": "minecraft:poppy",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/poppy"
 }

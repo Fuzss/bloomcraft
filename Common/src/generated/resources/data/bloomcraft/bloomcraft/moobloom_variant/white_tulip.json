@@ -1,5 +1,5 @@
 {
-  "asset_id": "bloomcraft:entity/moobloom/white_tulip_moobloom",
+  "asset_id": "bloomcraft:entity/moobloom/moobloom_white_tulip",
   "carried_block": "minecraft:white_tulip",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/white_tulip"
 }

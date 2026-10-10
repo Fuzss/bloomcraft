@@ -1,5 +1,5 @@
 {
-  "asset_id": "bloomcraft:entity/moobloom/blue_orchid_moobloom",
+  "asset_id": "bloomcraft:entity/moobloom/moobloom_blue_orchid",
   "carried_block": "minecraft:blue_orchid",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/blue_orchid"
 }

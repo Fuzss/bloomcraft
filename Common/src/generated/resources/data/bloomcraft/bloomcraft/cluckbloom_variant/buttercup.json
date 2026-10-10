@@ -1,5 +1,5 @@
 {
-  "asset_id": "bloomcraft:entity/cluckbloom/buttercup_cluckbloom",
+  "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_buttercup",
   "carried_block": "bloomcraft:buttercup",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/buttercup"
 }
