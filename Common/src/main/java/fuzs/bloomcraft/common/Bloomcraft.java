@@ -83,7 +83,7 @@ public class Bloomcraft implements ModConstructor {
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.MODIFY,
                 (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
-                    return biome.is(ModTags.Biomes.HAS_BUTTERCUP_BIOME_TAG);
+                    return biome.is(ModTags.Biomes.HAS_BUTTERCUP);
                 },
                 (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     FlowerPatchFeatureHelper.registerFlowerFeatureModification(transformation.generation()
@@ -93,7 +93,7 @@ public class Bloomcraft implements ModConstructor {
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.MODIFY,
                 (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
-                    return biome.is(ModTags.Biomes.HAS_PINK_DAISY_BIOME_TAG);
+                    return biome.is(ModTags.Biomes.HAS_PINK_DAISY);
                 },
                 (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     FlowerPatchFeatureHelper.registerFlowerFeatureModification(transformation.generation()

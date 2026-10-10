@@ -16,7 +16,7 @@ public class ModBiomeTagsProvider extends AbstractTagsProvider<Biome> {
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(ModTags.Biomes.HAS_BUTTERCUP_BIOME_TAG).add(Biomes.PLAINS, Biomes.MEADOW, Biomes.FLOWER_FOREST);
-        this.tag(ModTags.Biomes.HAS_PINK_DAISY_BIOME_TAG).add(Biomes.PLAINS, Biomes.MEADOW, Biomes.FLOWER_FOREST);
+        this.tag(ModTags.Biomes.HAS_BUTTERCUP).add(Biomes.PLAINS, Biomes.MEADOW, Biomes.FLOWER_FOREST);
+        this.tag(ModTags.Biomes.HAS_PINK_DAISY).add(Biomes.PLAINS, Biomes.MEADOW, Biomes.FLOWER_FOREST);
     }
 }
