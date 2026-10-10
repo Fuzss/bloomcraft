@@ -4,10 +4,14 @@ import fuzs.bloomcraft.common.client.model.geom.ModModelLayers;
 import fuzs.bloomcraft.common.client.renderer.entity.layer.CluckbloomBlockStateLayer;
 import fuzs.bloomcraft.common.client.renderer.entity.state.CluckbloomRenderState;
 import fuzs.bloomcraft.common.world.entity.animal.chicken.Cluckbloom;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.animal.chicken.AdultChickenModel;
+import net.minecraft.client.model.animal.chicken.BabyChickenModel;
+import net.minecraft.client.model.animal.chicken.ChickenModel;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -16,26 +20,13 @@ import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-import java.util.Set;
-
-public class CluckbloomRenderer extends AgeableMobRenderer<Cluckbloom, CluckbloomRenderState, AdultChickenModel> {
-    /**
-     * Copied from {@code ChickenModel#BABY_TRANSFORMER} from Minecraft 1.21.11.
-     */
-    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(false,
-            5.0F,
-            2.0F,
-            2.0F,
-            1.99F,
-            24.0F,
-            Set.of("head", "beak", "red_thing"));
-
+public class CluckbloomRenderer extends AgeableMobRenderer<Cluckbloom, CluckbloomRenderState, ChickenModel> {
     private final BlockModelResolver blockModelResolver;
 
     public CluckbloomRenderer(Context context) {
         super(context,
                 new AdultChickenModel(context.bakeLayer(ModModelLayers.CLUCKBLOOM)),
-                new AdultChickenModel(context.bakeLayer(ModModelLayers.CLUCKBLOOM_BABY)),
+                new BabyChickenModel(context.bakeLayer(ModModelLayers.CLUCKBLOOM_BABY)),
                 0.3F);
         this.blockModelResolver = context.getBlockModelResolver();
         this.addLayer(new CluckbloomBlockStateLayer(this));
@@ -58,7 +49,7 @@ public class CluckbloomRenderer extends AgeableMobRenderer<Cluckbloom, Cluckbloo
     @Override
     public Identifier getTextureLocation(CluckbloomRenderState state) {
         return state.variant == null ? MissingTextureAtlasSprite.getLocation() :
-                state.variant.texture().texturePath();
+                state.isBaby ? state.variant.babyTexture().texturePath() : state.variant.adultTexture().texturePath();
     }
 
     @Override

@@ -4,6 +4,7 @@ import fuzs.bloomcraft.common.client.model.geom.ModModelLayers;
 import fuzs.bloomcraft.common.client.renderer.entity.layer.MoobloomBlockStateLayer;
 import fuzs.bloomcraft.common.client.renderer.entity.state.MoobloomRenderState;
 import fuzs.bloomcraft.common.world.entity.animal.cow.Moobloom;
+import net.minecraft.client.model.animal.cow.BabyCowModel;
 import net.minecraft.client.model.animal.cow.CowModel;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -23,7 +24,7 @@ public class MoobloomRenderer extends AgeableMobRenderer<Moobloom, MoobloomRende
     public MoobloomRenderer(Context context) {
         super(context,
                 new CowModel(context.bakeLayer(ModModelLayers.MOOBLOOM)),
-                new CowModel(context.bakeLayer(ModModelLayers.MOOBLOOM_BABY)),
+                new BabyCowModel(context.bakeLayer(ModModelLayers.MOOBLOOM_BABY)),
                 0.7F);
         this.blockModelResolver = context.getBlockModelResolver();
         this.addLayer(new MoobloomBlockStateLayer(this));
@@ -43,7 +44,7 @@ public class MoobloomRenderer extends AgeableMobRenderer<Moobloom, MoobloomRende
     @Override
     public Identifier getTextureLocation(MoobloomRenderState state) {
         return state.variant == null ? MissingTextureAtlasSprite.getLocation() :
-                state.variant.texture().texturePath();
+                state.isBaby ? state.variant.babyTexture().texturePath() : state.variant.adultTexture().texturePath();
     }
 
     @Override

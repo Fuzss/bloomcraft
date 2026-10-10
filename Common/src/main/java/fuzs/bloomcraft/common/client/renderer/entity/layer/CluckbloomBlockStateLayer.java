@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import fuzs.bloomcraft.common.client.renderer.entity.state.CluckbloomRenderState;
 import net.minecraft.client.model.animal.chicken.AdultChickenModel;
+import net.minecraft.client.model.animal.chicken.ChickenModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -13,9 +14,9 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 /**
  * @see net.minecraft.client.renderer.entity.layers.MushroomCowMushroomLayer
  */
-public class CluckbloomBlockStateLayer extends RenderLayer<CluckbloomRenderState, AdultChickenModel> {
+public class CluckbloomBlockStateLayer extends RenderLayer<CluckbloomRenderState, ChickenModel> {
 
-    public CluckbloomBlockStateLayer(RenderLayerParent<CluckbloomRenderState, AdultChickenModel> renderer) {
+    public CluckbloomBlockStateLayer(RenderLayerParent<CluckbloomRenderState, ChickenModel> renderer) {
         super(renderer);
     }
 
@@ -39,7 +40,7 @@ public class CluckbloomBlockStateLayer extends RenderLayer<CluckbloomRenderState
                         packedOverlay);
                 poseStack.popPose();
                 poseStack.pushPose();
-                this.getParentModel().head.translateAndRotate(poseStack);
+                ((AdultChickenModel) this.getParentModel()).head.translateAndRotate(poseStack);
                 poseStack.translate(0.03F, -0.6F, -0.03F);
                 poseStack.rotate(Axis.YP.rotationDegrees(-48.0F));
                 poseStack.scale(-0.5F, -0.5F, 0.5F);

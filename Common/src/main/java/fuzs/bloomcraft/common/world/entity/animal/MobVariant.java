@@ -19,12 +19,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootTable;
 
-public record MobVariant(ClientAsset.ResourceTexture texture,
+public record MobVariant(ClientAsset.ResourceTexture adultTexture,
+                         ClientAsset.ResourceTexture babyTexture,
                          BlockState blockState,
                          ResourceKey<LootTable> shearingLootTable,
                          HolderSet<Biome> biomes) {
     public static final Codec<MobVariant> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ClientAsset.ResourceTexture.DEFAULT_FIELD_CODEC.forGetter(MobVariant::texture),
+            ClientAsset.ResourceTexture.DEFAULT_FIELD_CODEC.forGetter(MobVariant::adultTexture),
+            ClientAsset.ResourceTexture.CODEC.fieldOf("baby_asset_id").forGetter(MobVariant::babyTexture),
             BlockState.CODEC.fieldOf("carried_block").forGetter(MobVariant::blockState),
             ResourceKey.codec(Registries.LOOT_TABLE)
                     .fieldOf("shearing_loot_table")
@@ -34,7 +36,9 @@ public record MobVariant(ClientAsset.ResourceTexture texture,
                     .forGetter(MobVariant::biomes)).apply(instance, MobVariant::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, MobVariant> DIRECT_STREAM_CODEC = StreamCodec.composite(
             ClientAsset.ResourceTexture.STREAM_CODEC,
-            MobVariant::texture,
+            MobVariant::adultTexture,
+            ClientAsset.ResourceTexture.STREAM_CODEC,
+            MobVariant::babyTexture,
             ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY),
             MobVariant::blockState,
             ResourceKey.streamCodec(Registries.LOOT_TABLE),
@@ -53,8 +57,9 @@ public record MobVariant(ClientAsset.ResourceTexture texture,
 
     public static MobVariant create(Holder.Reference<? extends EntityType<?>> entityType, String variantName, Block block, HolderSet<Biome> biomes) {
         ClientAsset.ResourceTexture adultTexture = getVariantTexture(entityType, variantName);
+        ClientAsset.ResourceTexture babyTexture = getVariantTexture(entityType, variantName + "_baby");
         ResourceKey<LootTable> lootTable = getShearingLootTable(entityType, variantName);
-        return new MobVariant(adultTexture, block.defaultBlockState(), lootTable, biomes);
+        return new MobVariant(adultTexture, babyTexture, block.defaultBlockState(), lootTable, biomes);
     }
 
     public static Codec<Holder<MobVariant>> codec(ResourceKey<Registry<MobVariant>> registryKey) {
