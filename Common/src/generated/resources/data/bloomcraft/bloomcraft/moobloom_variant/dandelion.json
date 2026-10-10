@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/moobloom/moobloom_dandelion",
+  "baby_asset_id": "bloomcraft:entity/moobloom/moobloom_dandelion_baby",
   "carried_block": "minecraft:dandelion",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/dandelion"
 }

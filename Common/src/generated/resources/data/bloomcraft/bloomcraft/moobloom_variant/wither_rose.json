@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/moobloom/moobloom_wither_rose",
+  "baby_asset_id": "bloomcraft:entity/moobloom/moobloom_wither_rose_baby",
   "carried_block": "minecraft:wither_rose",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/wither_rose"
 }

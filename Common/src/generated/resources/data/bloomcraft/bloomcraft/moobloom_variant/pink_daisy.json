@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/moobloom/moobloom_pink_daisy",
+  "baby_asset_id": "bloomcraft:entity/moobloom/moobloom_pink_daisy_baby",
   "carried_block": "bloomcraft:pink_daisy",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/pink_daisy"
 }

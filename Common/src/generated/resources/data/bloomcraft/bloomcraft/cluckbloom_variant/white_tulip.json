@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_white_tulip",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_white_tulip_baby",
   "carried_block": "minecraft:white_tulip",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/white_tulip"
 }

@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/moobloom/moobloom_allium",
+  "baby_asset_id": "bloomcraft:entity/moobloom/moobloom_allium_baby",
   "carried_block": "minecraft:allium",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/allium"
 }

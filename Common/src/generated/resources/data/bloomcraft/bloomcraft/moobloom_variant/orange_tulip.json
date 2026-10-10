@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/moobloom/moobloom_orange_tulip",
+  "baby_asset_id": "bloomcraft:entity/moobloom/moobloom_orange_tulip_baby",
   "carried_block": "minecraft:orange_tulip",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/orange_tulip"
 }

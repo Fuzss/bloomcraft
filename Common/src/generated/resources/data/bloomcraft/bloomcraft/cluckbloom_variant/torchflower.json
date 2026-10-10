@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_torchflower",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_torchflower_baby",
   "carried_block": "minecraft:torchflower",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/torchflower"
 }

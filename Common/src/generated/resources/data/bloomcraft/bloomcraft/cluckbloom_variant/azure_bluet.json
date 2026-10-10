@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_azure_bluet",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_azure_bluet_baby",
   "carried_block": "minecraft:azure_bluet",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/azure_bluet"
 }

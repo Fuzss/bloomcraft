@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/moobloom/moobloom_oxeye_daisy",
+  "baby_asset_id": "bloomcraft:entity/moobloom/moobloom_oxeye_daisy_baby",
   "carried_block": "minecraft:oxeye_daisy",
   "shearing_loot_table": "bloomcraft:shearing/moobloom/oxeye_daisy"
 }

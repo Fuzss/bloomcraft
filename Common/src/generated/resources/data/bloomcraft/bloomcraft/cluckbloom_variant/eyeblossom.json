@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_eyeblossom",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_eyeblossom_baby",
   "carried_block": "minecraft:open_eyeblossom",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/eyeblossom"
 }

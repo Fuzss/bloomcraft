@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_blue_orchid",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_blue_orchid_baby",
   "carried_block": "minecraft:blue_orchid",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/blue_orchid"
 }

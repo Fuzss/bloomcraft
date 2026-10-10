@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_allium",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_allium_baby",
   "carried_block": "minecraft:allium",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/allium"
 }

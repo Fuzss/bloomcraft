@@ -1,5 +1,6 @@
 {
   "asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_dandelion",
+  "baby_asset_id": "bloomcraft:entity/cluckbloom/cluckbloom_dandelion_baby",
   "carried_block": "minecraft:dandelion",
   "shearing_loot_table": "bloomcraft:shearing/cluckbloom/dandelion"
 }
