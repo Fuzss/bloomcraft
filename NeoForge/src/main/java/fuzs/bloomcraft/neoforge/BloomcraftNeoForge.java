@@ -21,8 +21,8 @@ public class BloomcraftNeoForge {
     public BloomcraftNeoForge() {
         ModConstructor.construct(Bloomcraft.MOD_ID, Bloomcraft::new);
         DataProviderBuilder.of(Bloomcraft.MOD_ID)
-                .addWorldBootstrap(MoobloomVariants.MOOBLOOM_VARIANT_KEY, MoobloomVariants::bootstrap)
-                .addWorldBootstrap(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY, CluckbloomVariants::bootstrap)
+                .addWorldBootstrap(MoobloomVariants.REGISTRY_KEY, MoobloomVariants::bootstrap)
+                .addWorldBootstrap(CluckbloomVariants.REGISTRY_KEY, CluckbloomVariants::bootstrap)
                 .addLootProvider(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
                 .addLootProvider(ModEntityLootProvider::new, LootContextParamSets.ENTITY)
                 .addLootProvider(ModShearingLootProvider::new, LootContextParamSets.SHEARING)

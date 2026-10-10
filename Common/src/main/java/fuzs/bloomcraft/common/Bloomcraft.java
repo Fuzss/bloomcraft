@@ -59,8 +59,8 @@ public class Bloomcraft implements ModConstructor {
 
     @Override
     public void onRegisterDataPackRegistries(DataPackRegistriesContext context) {
-        context.registerSyncedRegistry(MoobloomVariants.MOOBLOOM_VARIANT_KEY, MobVariant.DIRECT_CODEC);
-        context.registerSyncedRegistry(CluckbloomVariants.CLUCKBLOOM_VARIANT_KEY, MobVariant.DIRECT_CODEC);
+        context.registerSyncedRegistry(MoobloomVariants.REGISTRY_KEY, MobVariant.DIRECT_CODEC);
+        context.registerSyncedRegistry(CluckbloomVariants.REGISTRY_KEY, MobVariant.DIRECT_CODEC);
     }
 
     @Override

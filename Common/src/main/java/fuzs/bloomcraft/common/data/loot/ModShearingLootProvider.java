@@ -24,41 +24,43 @@ public class ModShearingLootProvider extends AbstractLootSubProvider {
     @Override
     public void generate() {
         // Moobloom
-        this.registerMoobloomShearingLootTable(MoobloomVariants.DANDELION, Blocks.DANDELION);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.POPPY, Blocks.POPPY);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.BLUE_ORCHID, Blocks.BLUE_ORCHID);
         this.registerMoobloomShearingLootTable(MoobloomVariants.ALLIUM, Blocks.ALLIUM);
         this.registerMoobloomShearingLootTable(MoobloomVariants.AZURE_BLUET, Blocks.AZURE_BLUET);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.RED_TULIP, Blocks.RED_TULIP);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.ORANGE_TULIP, Blocks.ORANGE_TULIP);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.WHITE_TULIP, Blocks.WHITE_TULIP);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.PINK_TULIP, Blocks.PINK_TULIP);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.OXEYE_DAISY, Blocks.OXEYE_DAISY);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.CORNFLOWER, Blocks.CORNFLOWER);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.LILY_OF_THE_VALLEY, Blocks.LILY_OF_THE_VALLEY);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.WITHER_ROSE, Blocks.WITHER_ROSE);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.TORCHFLOWER, Blocks.TORCHFLOWER);
-        this.registerMoobloomShearingLootTable(MoobloomVariants.EYEBLOSSOM, Blocks.OPEN_EYEBLOSSOM);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.BLUE_ORCHID, Blocks.BLUE_ORCHID);
         this.registerMoobloomShearingLootTable(MoobloomVariants.BUTTERCUP, ModBlocks.BUTTERCUP.value());
+        this.registerMoobloomShearingLootTable(MoobloomVariants.CORNFLOWER, Blocks.CORNFLOWER);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.DANDELION, Blocks.DANDELION);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.EYEBLOSSOM, Blocks.OPEN_EYEBLOSSOM);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.GOLDEN_DANDELION, Blocks.GOLDEN_DANDELION);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.LILY_OF_THE_VALLEY, Blocks.LILY_OF_THE_VALLEY);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.ORANGE_TULIP, Blocks.ORANGE_TULIP);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.OXEYE_DAISY, Blocks.OXEYE_DAISY);
         this.registerMoobloomShearingLootTable(MoobloomVariants.PINK_DAISY, ModBlocks.PINK_DAISY.value());
+        this.registerMoobloomShearingLootTable(MoobloomVariants.PINK_TULIP, Blocks.PINK_TULIP);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.POPPY, Blocks.POPPY);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.RED_TULIP, Blocks.RED_TULIP);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.TORCHFLOWER, Blocks.TORCHFLOWER);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.WHITE_TULIP, Blocks.WHITE_TULIP);
+        this.registerMoobloomShearingLootTable(MoobloomVariants.WITHER_ROSE, Blocks.WITHER_ROSE);
         // Cluckbloom
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.DANDELION, Blocks.DANDELION);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.POPPY, Blocks.POPPY);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.BLUE_ORCHID, Blocks.BLUE_ORCHID);
         this.registerCluckbloomShearingLootTable(CluckbloomVariants.ALLIUM, Blocks.ALLIUM);
         this.registerCluckbloomShearingLootTable(CluckbloomVariants.AZURE_BLUET, Blocks.AZURE_BLUET);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.RED_TULIP, Blocks.RED_TULIP);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.ORANGE_TULIP, Blocks.ORANGE_TULIP);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.WHITE_TULIP, Blocks.WHITE_TULIP);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.PINK_TULIP, Blocks.PINK_TULIP);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.OXEYE_DAISY, Blocks.OXEYE_DAISY);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.CORNFLOWER, Blocks.CORNFLOWER);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.LILY_OF_THE_VALLEY, Blocks.LILY_OF_THE_VALLEY);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.WITHER_ROSE, Blocks.WITHER_ROSE);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.TORCHFLOWER, Blocks.TORCHFLOWER);
-        this.registerCluckbloomShearingLootTable(CluckbloomVariants.EYEBLOSSOM, Blocks.OPEN_EYEBLOSSOM);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.BLUE_ORCHID, Blocks.BLUE_ORCHID);
         this.registerCluckbloomShearingLootTable(CluckbloomVariants.BUTTERCUP, ModBlocks.BUTTERCUP.value());
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.CORNFLOWER, Blocks.CORNFLOWER);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.DANDELION, Blocks.DANDELION);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.EYEBLOSSOM, Blocks.OPEN_EYEBLOSSOM);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.GOLDEN_DANDELION, Blocks.GOLDEN_DANDELION);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.LILY_OF_THE_VALLEY, Blocks.LILY_OF_THE_VALLEY);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.ORANGE_TULIP, Blocks.ORANGE_TULIP);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.OXEYE_DAISY, Blocks.OXEYE_DAISY);
         this.registerCluckbloomShearingLootTable(CluckbloomVariants.PINK_DAISY, ModBlocks.PINK_DAISY.value());
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.PINK_TULIP, Blocks.PINK_TULIP);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.POPPY, Blocks.POPPY);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.RED_TULIP, Blocks.RED_TULIP);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.TORCHFLOWER, Blocks.TORCHFLOWER);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.WHITE_TULIP, Blocks.WHITE_TULIP);
+        this.registerCluckbloomShearingLootTable(CluckbloomVariants.WITHER_ROSE, Blocks.WITHER_ROSE);
     }
 
     public final void registerMoobloomShearingLootTable(ResourceKey<MobVariant> key, Block block) {

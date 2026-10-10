@@ -73,7 +73,7 @@ public class Moobloom extends Cow implements Shearable {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         Registry<MobVariant> registry = this.registryAccess()
-                .lookupOrThrow(MoobloomVariants.MOOBLOOM_VARIANT_KEY);
+                .lookupOrThrow(MoobloomVariants.REGISTRY_KEY);
         builder.define(DATA_VARIANT_ID, registry.getAny().orElseThrow());
     }
 
@@ -137,7 +137,7 @@ public class Moobloom extends Cow implements Shearable {
         } else {
             Holder<Biome> biome = level.getBiome(this.blockPosition());
             variant = MobVariantUtil.getSpawnVariant(this.registryAccess()
-                    .lookupOrThrow(MoobloomVariants.MOOBLOOM_VARIANT_KEY), biome, level.getRandom());
+                    .lookupOrThrow(MoobloomVariants.REGISTRY_KEY), biome, level.getRandom());
             spawnGroupData = new MobVariantUtil.VariantGroupData(variant);
         }
 
@@ -150,7 +150,7 @@ public class Moobloom extends Cow implements Shearable {
         UUID uuid = lightningBolt.getUUID();
         if (!uuid.equals(this.lastLightningBoltUUID)) {
             Registry<MobVariant> registry = this.registryAccess()
-                    .lookupOrThrow(MoobloomVariants.MOOBLOOM_VARIANT_KEY);
+                    .lookupOrThrow(MoobloomVariants.REGISTRY_KEY);
             int newIndex = (registry.getIdOrThrow(this.getFlowerVariant().value()) + 1) % registry.size();
             this.setFlowerVariant(registry.get(newIndex).orElseThrow(NoSuchElementException::new));
             this.lastLightningBoltUUID = uuid;
@@ -203,7 +203,7 @@ public class Moobloom extends Cow implements Shearable {
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
         super.addAdditionalSaveData(valueOutput);
         valueOutput.store(Bloomcraft.id("variant").toString(),
-                MobVariant.codec(MoobloomVariants.MOOBLOOM_VARIANT_KEY),
+                MobVariant.codec(MoobloomVariants.REGISTRY_KEY),
                 this.getFlowerVariant());
     }
 
@@ -211,7 +211,7 @@ public class Moobloom extends Cow implements Shearable {
     protected void readAdditionalSaveData(ValueInput valueInput) {
         super.readAdditionalSaveData(valueInput);
         valueInput.read(Bloomcraft.id("variant").toString(),
-                MobVariant.codec(MoobloomVariants.MOOBLOOM_VARIANT_KEY)).ifPresent(this::setFlowerVariant);
+                MobVariant.codec(MoobloomVariants.REGISTRY_KEY)).ifPresent(this::setFlowerVariant);
     }
 
     @Nullable
