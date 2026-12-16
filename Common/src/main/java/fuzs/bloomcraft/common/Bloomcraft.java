@@ -8,7 +8,7 @@ import fuzs.puzzleslib.common.api.biome.v2.BiomeTransformer;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.common.api.core.v1.context.*;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityTypes;
@@ -66,36 +66,36 @@ public class Bloomcraft implements ModConstructor {
     @Override
     public void onRegisterBiomeTransformations(BiomeTransformationsContext context) {
         context.registerBiomeTransformation(BiomeLoadingPhase.ADD,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(Biomes.FLOWER_FOREST);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     transformation.mobSpawns().addSpawn(ModEntityTypes.MOOBLOOM.value(), 16, 4, 8);
                     transformation.mobSpawns().addSpawn(ModEntityTypes.CLUCKBLOOM.value(), 20, 4, 8);
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.REMOVE,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(Biomes.FLOWER_FOREST);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     transformation.mobSpawns().removeSpawn(EntityTypes.COW);
                     transformation.mobSpawns().removeSpawn(EntityTypes.CHICKEN);
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.MODIFY,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(ModTags.Biomes.HAS_BUTTERCUP);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     FlowerPatchFeatureHelper.registerFlowerFeatureModification(transformation.generation()
                                     .getFeatures(GenerationStep.Decoration.VEGETAL_DECORATION),
                             ModBlocks.BUTTERCUP.value().defaultBlockState(),
                             BlockTags.SMALL_FLOWERS);
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.MODIFY,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(ModTags.Biomes.HAS_PINK_DAISY);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     FlowerPatchFeatureHelper.registerFlowerFeatureModification(transformation.generation()
                                     .getFeatures(GenerationStep.Decoration.VEGETAL_DECORATION),
                             ModBlocks.PINK_DAISY.value().defaultBlockState(),

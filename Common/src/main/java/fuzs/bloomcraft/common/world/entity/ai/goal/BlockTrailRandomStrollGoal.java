@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -34,14 +34,14 @@ public abstract class BlockTrailRandomStrollGoal extends WaterAvoidingRandomStro
                 BlockState blockState = this.getBlockState();
                 if (serverLevel.getBlockState(blockPos).isAir() && blockState.canSurvive(serverLevel, blockPos)) {
                     serverLevel.setBlockAndUpdate(blockPos, blockState);
-                    SoundType soundType = blockState.getSoundType();
+                    BlockSoundSet soundSet = blockState.getSounds(serverLevel);
                     // copied from placing block item
-                    serverLevel.playSound(null,
+                    soundSet.placeSound().ifPresent(sound -> serverLevel.playSound(null,
                             blockPos,
-                            soundType.getPlaceSound(),
+                            sound.value(),
                             SoundSource.BLOCKS,
-                            (soundType.getVolume() + 1.0F) / 2.0F,
-                            soundType.getPitch() * 0.8F);
+                            (soundSet.volume() + 1.0F) / 2.0F,
+                            soundSet.pitch() * 0.8F));
                     serverLevel.gameEvent(GameEvent.BLOCK_PLACE, blockPos, GameEvent.Context.of(this.mob, blockState));
                 }
             }
