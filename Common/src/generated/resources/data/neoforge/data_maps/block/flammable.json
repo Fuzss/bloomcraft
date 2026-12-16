@@ -1,0 +1,12 @@
+{
+  "values": {
+    "bloomcraft:buttercup": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    },
+    "bloomcraft:pink_daisy": {
+      "burn_odds": 100,
+      "ignite_odds": 60
+    }
+  }
+}
